@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B0820" />
+    <title>إتمام الطلب</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      .receiptPreview {
+        margin-top: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0b0820;
+      }
+      .receiptPreview img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .receiptBox {
+        border: 1px dashed rgba(255, 215, 0, 0.35);
+        padding: 12px;
+        border-radius: 16px;
+        background: rgba(255, 215, 0, 0.06);
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="header" id="top">
+      <div class="container header__row">
+        <a class="brand" href="school.html" aria-label="رجوع للأدوات المدرسية">
+          <span class="brand__logo" aria-hidden="true"></span>
+          <span class="brand__txt">
+            <strong>مراجعة الفاتورة </strong>
+            <em>إتمام الطلب</em>
+          </span>
+        </a>
+
+        <div class="header__actions">
+          <a class="btn btn--ghost" href="school.html">← رجوع</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section">
+      <div class="container">
+        <div class="quoteLayout" style="grid-template-columns: 1.05fr 0.95fr">
+          <form class="card" id="checkoutForm">
+            <div class="card__head">
+              <h3>بيانات العميل</h3>
+              <p>املأ الفاتورة جيدًا قبل التأكيد و الذهاب للدفع.</p>
+            </div>
+
+            <div class="fields" style="grid-template-columns: 1fr">
+              <div class="field">
+                <label>الاسم *</label>
+                <input class="input" id="name" required placeholder="اسمك" />
+              </div>
+
+              <div class="field">
+                <label>الهاتف/واتساب *</label>
+                <input
+                  class="input"
+                  id="phone"
+                  required
+                  placeholder="01xxxxxxxxx"
+                />
+              </div>
+
+              <div class="field">
+                <label>الرقم البديل (اختياري)</label>
+                <input class="input" id="altPhone" placeholder="01xxxxxxxxx" />
+              </div>
+
+              <div class="field">
+                <label>المحافظة *</label>
+                <input
+                  class="input"
+                  id="governorate"
+                  required
+                  placeholder="مثال: الإسكندرية…"
+                />
+              </div>
+
+              <div class="field">
+                <label>المركز *</label>
+                <input
+                  class="input"
+                  id="center"
+                  required
+                  placeholder="مثال: سيدي جابر…"
+                />
+              </div>
+
+              <div class="field">
+                <label>العنوان *</label>
+                <input
+                  class="input"
+                  id="address"
+                  required
+                  placeholder="مثال: الورديان…"
+                />
+              </div>
+
+              <div class="field">
+                <label>ملاحظات</label>
+                <input class="input" id="notes" placeholder="أي ملاحظات…" />
+              </div>
+
+              <div class="field">
+                <label>طريقة الاستلام</label>
+                <select class="select" id="delivery">
+                  <option value="delivery">توصيل</option>
+                  <option value="pickup">استلام من الفرع</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="actions" style="justify-content: flex-start">
+              <button class="btn btn--primary1" type="submit">
+                تأكيد إتمام الطلب
+              </button>
+            </div>
+          </form>
+
+          <aside class="card">
+            <div class="card__head">
+              <h3>ملخص الطلب</h3>
+              <p>محتوى السلة + الإجمالي.</p>
+            </div>
+
+            <div
+              id="emptyHint"
+              class="muted"
+              style="display: none; font-weight: 900"
+            >
+              السلة فارغة — ارجع للأدوات المدرسية وأضف منتجات.
+            </div>
+
+            <div class="breakdown summaryTableWrap">
+              <table
+                class="summaryTable"
+                id="summaryTable"
+                aria-label="ملخص الطلب"
+              >
+                <thead>
+                  <tr>
+                    <th>المنتج</th>
+                    <th>السعر</th>
+                    <th>الكمية</th>
+                    <th>الإجمالي</th>
+                  </tr>
+                </thead>
+                <tbody id="list"></tbody>
+              </table>
+            </div>
+
+            <div class="row" style="margin-top: 12px">
+              <div class="k">الإجمالي</div>
+              <div class="v"><strong id="total">0</strong> جنيه</div>
+            </div>
+
+            <div
+              style="
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap;
+                margin-top: 12px;
+              "
+            ></div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const ADMIN_WA = "201000051078"; // +20 100 005 1078
+        const CART_KEY = "school_cart"; // نفس المفتاح المستخدم في school.html
+
+        const $ = (id) => document.getElementById(id);
+        const form = $("checkoutForm");
+        const listEl = $("list");
+        const totalEl = $("total");
+        const tableEl = $("summaryTable");
+        const emptyHint = $("emptyHint");
+
+        function num(v) {
+          const n = Number(v);
+          return Number.isFinite(n) ? n : 0;
+        }
+        function moneyEGP(n) {
+          return num(n).toLocaleString("ar-EG");
+        }
+
+        function readCart() {
+          try {
+            const raw = localStorage.getItem(CART_KEY);
+            const items = raw ? JSON.parse(raw) : [];
+            return Array.isArray(items) ? items : [];
+          } catch {
+            return [];
+          }
+        }
+
+        function compute(items) {
+          let qtyTotal = 0,
+            subtotal = 0,
+            discountTotal = 0;
+          const normalized = (Array.isArray(items) ? items : []).map((it) => {
+            const title = it.title || it.name || "منتج";
+            const price = num(it.price);
+            const qty = Math.max(1, num(it.qty ?? it.quantity ?? 1));
+            const discount = num(it.discount ?? 0);
+            qtyTotal += qty;
+            subtotal += price * qty;
+            discountTotal += discount * qty;
+            return { id: it.id ?? null, title, price, qty, discount };
+          });
+          const finalTotal = Math.max(0, subtotal - discountTotal);
+          return {
+            items: normalized,
+            totals: { qtyTotal, subtotal, discountTotal, finalTotal },
+          };
+        }
+
+        function renderSummary() {
+          const { items, totals } = compute(readCart());
+
+          if (totalEl) totalEl.textContent = moneyEGP(totals.finalTotal);
+
+          if (!listEl) return;
+
+          if (!items.length) {
+            if (emptyHint) emptyHint.style.display = "block";
+            if (tableEl) tableEl.style.display = "none";
+            if (listEl) listEl.innerHTML = "";
+            if (totalEl) totalEl.textContent = "0";
+            return;
+          }
+          if (emptyHint) emptyHint.style.display = "none";
+          if (tableEl) tableEl.style.display = "table";
+          if (tableEl) tableEl.style.display = "table";
+
+          listEl.innerHTML = items
+            .map((it) => {
+              const lineTotal = Math.max(
+                0,
+                it.price * it.qty - it.discount * it.qty,
+              );
+              return `
+                <tr>
+                  <td class="st-name">${escapeHtml(it.title)}</td>
+                  <td class="st-num">${moneyEGP(it.price)} <span class="st-cur">جنيه</span></td>
+                  <td class="st-num">${it.qty}</td>
+                  <td class="st-num st-strong">${moneyEGP(lineTotal)} <span class="st-cur">جنيه</span></td>
+                </tr>
+              `;
+            })
+            .join("");
+        }
+
+        function escapeHtml(str) {
+          return String(str).replace(
+            /[&<>"']/g,
+            (m) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;",
+              })[m],
+          );
+        }
+
+        function buildInvoiceData() {
+          const { items, totals } = compute(readCart());
+
+          const name = ($("name")?.value || "").trim();
+          const phone = ($("phone")?.value || "").trim();
+          const altPhone = ($("altPhone")?.value || "").trim();
+          const governorate = ($("governorate")?.value || "").trim();
+          const center = ($("center")?.value || "").trim();
+          const address = ($("address")?.value || "").trim();
+          const notes = ($("notes")?.value || "").trim();
+          const delivery = ($("delivery")?.value || "delivery").trim();
+
+          if (!items.length) throw new Error("empty_cart");
+          if (name.length < 2) throw new Error("name_required");
+          if (phone.length < 9) throw new Error("phone_required");
+          if (governorate.length < 2) throw new Error("gov_required");
+          if (center.length < 2) throw new Error("center_required");
+          if (address.length < 3) throw new Error("address_required");
+
+          return {
+            createdAt: Date.now(),
+            adminWhatsApp: ADMIN_WA,
+            customer: { name, phone, altPhone, notes, delivery },
+            shipping: {
+              governorate,
+              center,
+              address,
+              phoneMain: phone,
+              altPhone,
+            },
+            items,
+            totals,
+          };
+        }
+
+        if (form) {
+          form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            try {
+              const data = buildInvoiceData();
+              localStorage.setItem("invoiceData", JSON.stringify(data));
+              sessionStorage.setItem("invoice_from_checkout", "1");
+              window.location.href = "invoice.html";
+            } catch (err) {
+              const code = String(err?.message || err);
+              if (code === "empty_cart")
+                alert("السلة فارغة. رجّع واختر منتجات.");
+              else if (code === "name_required") alert("اكتب الاسم بشكل صحيح.");
+              else if (code === "phone_required")
+                alert("اكتب رقم الهاتف/واتساب بشكل صحيح.");
+              else if (code === "gov_required")
+                alert("اكتب المحافظة بشكل صحيح.");
+              else if (code === "center_required")
+                alert("اكتب المركز بشكل صحيح.");
+              else if (code === "address_required")
+                alert("اكتب العنوان بشكل صحيح.");
+              else alert("حصل خطأ غير متوقع. جرّب تاني.");
+            }
+          });
+        }
+
+        renderSummary();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مراجعة الفاتورة</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #f4faf7;
+        --card: #ffffff;
+        --muted: #6b7280;
+        --text: #0f172a;
+        --line: #d1d5db;
+        --head: #e5e7eb;
+        --green: #1f8a70;
+        --green2: #18a34a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Cairo, system-ui, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        padding: 12px;
+      }
+      .wrap {
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #d1fae5;
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        color: #065f46;
+      }
+      .brand h1 {
+        font-size: 16px;
+        margin: 0;
+      }
+      .back {
+        text-decoration: none;
+        color: var(--green);
+        font-weight: 800;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: 14px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        padding: 12px;
+      }
+
+      .title {
+        text-align: center;
+        margin: 10px 0 4px;
+        font-size: 24px;
+        font-weight: 900;
+        color: var(--green);
+      }
+      .sub {
+        text-align: center;
+        color: var(--muted);
+        margin: 0 0 10px;
+        font-size: 13px;
+      }
+
+      .totalRow {
+        text-align: center;
+        margin: 8px 0 10px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        overflow: hidden;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        font-weight: 900;
+      }
+      .pill .num {
+        padding: 8px 18px;
+        background: #ffd1d1;
+      }
+      .pill .cur {
+        padding: 8px 14px;
+        background: #d1fae5;
+      }
+
+      .greenBox {
+        background: #22c55e;
+        color: #fff;
+        border-radius: 10px;
+        padding: 10px;
+        font-weight: 800;
+        font-size: 13px;
+        text-align: center;
+        margin: 10px 0;
+      }
+
+      .sectionHead {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: var(--green);
+        font-weight: 900;
+        margin: 14px 0 10px;
+      }
+
+      .info {
+        background: #e8faf2;
+        border-radius: 14px;
+        padding: 12px;
+        border: 1px solid rgba(31, 138, 112, 0.18);
+      }
+      .infoRow {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px dashed rgba(0, 0, 0, 0.12);
+      }
+      .infoRow:last-child {
+        border-bottom: 0;
+      }
+      .infoKey {
+        color: var(--muted);
+        font-weight: 800;
+      }
+      .infoVal {
+        font-weight: 900;
+        direction: ltr;
+        text-align: left;
+      }
+
+      .coupon {
+        margin-top: 14px;
+        display: flex;
+        gap: 8px;
+      }
+      .coupon input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        outline: none;
+        font-family: inherit;
+      }
+      .coupon button {
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 0;
+        background: #fbbf24;
+        font-weight: 900;
+        cursor: pointer;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+        overflow: hidden;
+        border-radius: 12px;
+      }
+      th,
+      td {
+        border: 1px solid var(--line);
+        padding: 10px 8px;
+        font-size: 13px;
+        text-align: center;
+        vertical-align: top;
+      }
+      th {
+        background: var(--head);
+      }
+      .tfoot td {
+        background: #cfeee5;
+        font-weight: 900;
+      }
+
+      .btn {
+        margin-top: 14px;
+        width: 100%;
+        padding: 14px 12px;
+        border: 0;
+        border-radius: 14px;
+        background: #16a34a;
+        color: #fff;
+        font-weight: 900;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .hint {
+        text-align: center;
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 10px;
+      }
+
+      /* ✅ Actions buttons row */
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .actions .btn {
+        margin-top: 0;
+        flex: 1;
+        min-width: 140px;
+      }
+      .btn-wa {
+        background: #25d366;
+      }
+      .btn-wa:hover {
+        background: #1fb85a;
+      }
+      .btn-img {
+        background: #3b82f6;
+      }
+      .btn-img:hover {
+        background: #2f6fd1;
+      }
+
+      /* علشان الصورة تطلع نظيفة */
+      @media print {
+        .top,
+        .coupon,
+        .actions,
+        .hint {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <div class="brand">
+          <div class="logo">B</div>
+          <div>
+            <h1>Boxtore</h1>
+            <div class="sub" style="margin: 0">مراجعة الفاتورة</div>
+          </div>
+        </div>
+        <a class="back" href="checkout.html">العودة للوراء →</a>
+      </div>
+
+      <div class="card">
+        <!-- ✅ كل الفاتورة اللي هتتصور -->
+        <div id="invoiceBox">
+          <div class="title">مراجعة الفاتورة</div>
+          <p class="sub">راجع الفاتورة جيداً قبل التأكيد والذهاب للدفع</p>
+
+          <div class="totalRow">
+            <div style="font-weight: 900; margin-bottom: 8px">
+              اجمالي سعر الطلب بالتوصيل
+            </div>
+            <div class="pill">
+              <span class="num" id="grandTotal">0</span>
+              <span class="cur">جنيهاً</span>
+            </div>
+          </div>
+
+          <div class="greenBox" id="shippingMsg" style="display: none"></div>
+
+          <div class="sectionHead">🚚 بيانات الاستلام</div>
+
+          <div class="info">
+            <div class="infoRow">
+              <div class="infoKey">المحافظة</div>
+              <div class="infoVal" id="gov">-</div>
+            </div>
+            <div class="infoRow">
+              <div class="infoKey">المركز</div>
+              <div class="infoVal" id="center">-</div>
+            </div>
+            <div class="infoRow">
+              <div class="infoKey">العنوان</div>
+              <div
+                class="infoVal"
+                id="addr"
+                style="direction: rtl; text-align: right"
+              >
+                -
+              </div>
+            </div>
+            <div class="infoRow">
+              <div class="infoKey">الهاتف</div>
+              <div class="infoVal" id="phoneMain">-</div>
+            </div>
+            <div class="infoRow">
+              <div class="infoKey">الرقم البديل</div>
+              <div class="infoVal" id="phoneAlt">-</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 12px; font-weight: 900; text-align: center">
+            الفاتورة
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>اسم المنتج</th>
+                <th>السعر</th>
+                <th>عدد المنتج</th>
+                <th>الخصم</th>
+                <th>اجمالي سعر المنتج</th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+            <tfoot>
+              <tr class="tfoot">
+                <td>الإجمالي</td>
+                <td>-</td>
+                <td id="qtyTotal">-</td>
+                <td id="discountTotal">0</td>
+                <td id="finalTotal">0</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- ✅ الكوبون (برا invoiceBox علشان مايتصورش) -->
+        <div class="coupon">
+          <input id="couponInput" placeholder="الكوبون الخاص بك" />
+          <button id="applyCouponBtn" type="button">تطبيق</button>
+        </div>
+
+        <!-- ✅ أزرار -->
+        <div class="actions">
+          <button class="btn" id="payBtn" type="button">الذهاب للدفع</button>
+          <button class="btn btn-wa" id="sendInvoiceBtn" type="button">
+            إرسال الفاتورة واتساب (نص)
+          </button>
+          <button class="btn" id="downloadImgBtn" type="button">
+            تحميل صورة الفاتورة
+          </button>
+        </div>
+
+        <div class="hint" id="hint"></div>
+      </div>
+    </div>
+
+    <!-- ✅ html2canvas لتحويل الفاتورة لصورة -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <script type="module">
+      /*
+  FIXED invoice module
+  - Reads invoiceData from localStorage
+  - Renders shipping + items + totals correctly
+  - Send text to admin WhatsApp (01000051078)
+  - Download invoice image via html2canvas
+*/
+
+      const ADMIN_WA = "201000051078"; // +20 100 005 1078
+      const $ = (id) => document.getElementById(id);
+
+      const els = {
+        gov: $("gov"),
+        center: $("center"),
+        addr: $("addr"),
+        phoneMain: $("phoneMain"),
+  phoneAlt: $("phoneAlt"),
+        itemsBody: $("itemsBody"),
+        qtyTotal: $("qtyTotal"),
+        discountTotal: $("discountTotal"),
+        finalTotal: $("finalTotal"),
+        grandTotal: $("grandTotal"),
+        shippingMsg: $("shippingMsg"),
+        hint: $("hint"),
+        payBtn: $("payBtn"),
+        sendInvoiceBtn: $("sendInvoiceBtn"),
+        downloadImgBtn: $("downloadImgBtn"),
+      };
+
+      function num(v) {
+        const n = Number(v);
+        return Number.isFinite(n) ? n : 0;
+      }
+      function moneyEGP(n) {
+        return num(n).toLocaleString("ar-EG");
+      }
+      function setHint(msg = "") {
+        if (els.hint) els.hint.textContent = msg;
+      }
+
+      function readInvoiceData() {
+        try {
+          const raw = localStorage.getItem("invoiceData");
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function normalizeItems(items) {
+        const arr = Array.isArray(items) ? items : [];
+        return arr.map((it) => {
+          const title = it?.title || it?.name || it?.productName || "منتج";
+          const price = num(it?.price ?? it?.unitPrice ?? 0);
+          const qty = Math.max(1, num(it?.qty ?? it?.quantity ?? 1));
+          const discount = num(it?.discount ?? 0);
+          return { title, price, qty, discount };
+        });
+      }
+
+      function computeTotals(items) {
+        let qtyTotal = 0,
+          subtotal = 0,
+          discountTotal = 0;
+        for (const it of items) {
+          qtyTotal += it.qty;
+          subtotal += it.price * it.qty;
+          discountTotal += it.discount * it.qty;
+        }
+        const finalTotal = Math.max(0, subtotal - discountTotal);
+        return { qtyTotal, subtotal, discountTotal, finalTotal };
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(
+          /[&<>"']/g,
+          (m) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#039;",
+            })[m],
+        );
+      }
+
+      function buildWhatsAppText(data, items, totals) {
+        const ship = data?.shipping || data?.shippingAddress || {};
+        const cust = data?.customer || {};
+
+        const lines = items
+          .map((it, i) => {
+            const lineTotal = Math.max(
+              0,
+              it.price * it.qty - it.discount * it.qty,
+            );
+            return `${i + 1}) ${it.title} | ${it.qty} × ${moneyEGP(it.price)} = ${moneyEGP(lineTotal)} جنيه`;
+          })
+          .join("\n");
+
+        const name = cust.name || ship.name || ship.fullName || "-";
+        const phoneMain = cust.phone || ship.phoneMain || ship.phone || "-";
+        const altPhone = cust.altPhone || ship.altPhone || "-";
+        const gov = ship.governorate || ship.gov || "-";
+        const center = ship.center || "-";
+        const address = ship.address || ship.addressLine || "-";
+
+        return `🧾 طلب جديد (فاتورة)
+👤 الاسم: ${name}
+📞 هاتف: ${phoneMain}
+${(altPhone && altPhone !== "-") ? `📞 رقم بديل: ${altPhone}
+` : ""}📍 المحافظة: ${gov}
+🏢 المركز: ${center}
+🏠 العنوان: ${address}
+📝 ملاحظات: ${cust.notes || "-"}
+
+📋 المنتجات:
+${lines || "-"}
+
+✅ الإجمالي: ${moneyEGP(totals.finalTotal)} جنيه`;
+      }
+
+      async function downloadInvoiceImage() {
+        const box = document.getElementById("invoiceBox");
+        if (!box) {
+          setHint("❌ مش لاقي invoiceBox");
+          return;
+        }
+        if (typeof window.html2canvas !== "function") {
+          setHint("❌ html2canvas مش متحمّل.");
+          return;
+        }
+
+        setHint("⏳ جارٍ تجهيز صورة الفاتورة…");
+        const canvas = await window.html2canvas(box, {
+          scale: 2,
+          backgroundColor: "#ffffff",
+        });
+        const a = document.createElement("a");
+        a.download = `invoice_${Date.now()}.png`;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+        setHint("✅ تم تحميل صورة الفاتورة.");
+      }
+
+      function render() {
+        const data = readInvoiceData();
+
+        if (!data) {
+          setHint(
+            "❌ لا توجد بيانات فاتورة. ارجع لصفحة إتمام الطلب ثم اعمل تأكيد.",
+          );
+          if (els.itemsBody)
+            els.itemsBody.innerHTML = `<tr><td colspan="5">لا توجد بيانات</td></tr>`;
+          return;
+        }
+
+        // shipping / customer data
+        const ship = data.shipping || data.shippingAddress || {};
+        if (els.gov) els.gov.textContent = ship.governorate || ship.gov || "-";
+        if (els.center) els.center.textContent = ship.center || "-";
+        if (els.addr)
+          els.addr.textContent = ship.address || ship.addressLine || "-";
+        const mainPhone = ship.phoneMain || ship.phone || data.customer?.phone || "-";
+        const altPhone  = ship.altPhone  || data.customer?.altPhone || "-";
+        if (els.phoneMain) els.phoneMain.textContent = mainPhone;
+        if (els.phoneAlt)  els.phoneAlt.textContent  = altPhone;
+
+        // items
+        const items = normalizeItems(data.items);
+        const totals = computeTotals(items);
+
+        if (els.itemsBody) {
+          els.itemsBody.innerHTML = items.length
+            ? ""
+            : `<tr><td colspan="5">السلة فاضية</td></tr>`;
+        }
+
+        for (const it of items) {
+          const lineSubtotal = it.price * it.qty;
+          const lineDiscount = it.discount * it.qty;
+          const lineTotal = Math.max(0, lineSubtotal - lineDiscount);
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+      <td>${escapeHtml(it.title)}</td>
+      <td>${moneyEGP(it.price)} جنيه</td>
+      <td>${it.qty}</td>
+      <td>${moneyEGP(it.discount)} جنيه</td>
+      <td>${moneyEGP(lineTotal)} جنيه</td>
+    `;
+          els.itemsBody.appendChild(tr);
+        }
+
+        if (els.qtyTotal)
+          els.qtyTotal.textContent = String(totals.qtyTotal || 0);
+        if (els.discountTotal)
+          els.discountTotal.textContent = moneyEGP(totals.discountTotal || 0);
+        if (els.finalTotal)
+          els.finalTotal.textContent = moneyEGP(totals.finalTotal || 0);
+        if (els.grandTotal)
+          els.grandTotal.textContent = moneyEGP(totals.finalTotal || 0);
+
+        // optional shipping message
+        if (els.shippingMsg) {
+          const delivery = data.customer?.delivery;
+          els.shippingMsg.style.display = "block";
+          els.shippingMsg.textContent =
+            delivery === "pickup" ? "استلام من الفرع" : "توصيل";
+        }
+
+        // buttons
+        els.payBtn?.addEventListener("click", () => {
+          alert("ميزة الدفع لسه مش مفعّلة.");
+        });
+
+        els.sendInvoiceBtn?.addEventListener("click", () => {
+          const msg = buildWhatsAppText(data, items, totals);
+          const url = `https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(msg)}`;
+          window.open(url, "_blank", "noopener");
+        });
+
+        els.downloadImgBtn?.addEventListener("click", downloadInvoiceImage);
+
+        setHint("✅ تم تحميل بيانات الفاتورة بنجاح.");
+      }
+
+      render();
+    </script>
+  </body>
+</html>

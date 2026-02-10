@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vault | لوحة البيانات</title>
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      body {
+        background: #f3f4f6;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 24px auto;
+        background: #fff;
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .top {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .tab {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #e5e7eb;
+        background: #f8fafc;
+        cursor: pointer;
+      }
+      .tab.active {
+        background: #1f2937;
+        color: #fff;
+        border-color: #1f2937;
+      }
+      .meta {
+        color: #64748b;
+        font-size: 12px;
+      }
+      input {
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        min-width: 260px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12px;
+      }
+      th,
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+        text-align: right;
+        vertical-align: top;
+      }
+      th {
+        background: #f8fafc;
+      }
+      .pill {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: #eef2ff;
+      }
+      .danger {
+        color: #b91c1c;
+        font-weight: 700;
+      }
+      .ok {
+        color: #16a34a;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <h2 style="margin: 0">🔐 Vault (البيانات الكاملة)</h2>
+          <div class="meta" id="status">تحميل...</div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" id="tabUsers">👤 المستخدمين</button>
+          <button class="tab" id="tabOrders">📦 الطلبات</button>
+        </div>
+
+        <input id="q" placeholder="بحث سريع..." />
+      </div>
+
+      <div style="overflow: auto">
+        <table>
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script type="module" src="./vault.js"></script>
+  </body>
+</html>

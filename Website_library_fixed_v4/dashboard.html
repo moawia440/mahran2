@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Dashboard</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      body {
+        font-family: Tahoma, Arial;
+        background: #0b1620;
+        color: #fff;
+        padding: 20px;
+      }
+      .card {
+        background: #132232;
+        border: 1px solid #223;
+        border-radius: 12px;
+        padding: 12px;
+        margin: 10px 0;
+      }
+      select,
+      button {
+        padding: 8px;
+        border-radius: 8px;
+        border: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>📊 Dashboard</h1>
+
+    <div class="card">
+      <label>اختر الشهر: </label>
+      <select id="monthSelect"></select>
+      <button id="btnBuild">تحديث التقرير</button>
+      <div id="msg" style="margin-top: 10px; opacity: 0.85"></div>
+    </div>
+
+    <div class="card" id="reportBox">...</div>
+
+    <script type="module">
+      import "./firebase.js";
+      import "./auth.js";
+      import "./backend.js";
+      import "./reports_backend.js";
+      import "./dashboard.js";
+    </script>
+  </body>
+</html>

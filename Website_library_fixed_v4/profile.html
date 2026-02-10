@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ملفي الشخصي</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .profile-card {
+        max-width: 420px;
+        margin: 80px auto;
+        background: #fff;
+        border-radius: 16px;
+        padding: 24px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      }
+      .profile-card img {
+        width: 110px;
+        height: 110px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #4f46e5;
+      }
+      .profile-card h2 {
+        margin: 12px 0 4px;
+      }
+      .profile-card p {
+        color: #666;
+        margin: 4px 0;
+      }
+      .badge {
+        display: inline-block;
+        background: #4f46e5;
+        color: #fff;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        margin: 4px;
+      }
+      .profile-actions {
+        margin-top: 16px;
+      }
+      .profile-actions button {
+        background: #dc2626;
+        color: #fff;
+        border: 0;
+        padding: 10px 16px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="profile-card">
+      <img id="pPhoto" src="" alt="" />
+      <h2 id="pName">...</h2>
+      <p id="pEmail">...</p>
+      <p>النقاط: <b id="pPoints">0</b></p>
+
+      <div id="pBadges"></div>
+
+      <div class="profile-actions">
+        <button id="btnLogout">تسجيل خروج</button>
+        <br /><br />
+        <a href="my-orders.html">📦 طلباتي</a>
+      </div>
+    </div>
+
+    <script type="module" src="profile.js"></script>
+  </body>
+</html>

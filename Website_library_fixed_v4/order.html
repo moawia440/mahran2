@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>طلب توصيل</title>
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      .box {
+        max-width: 560px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 18px;
+        border-radius: 14px;
+      }
+      .row {
+        margin: 10px 0;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+      }
+      button {
+        width: 100%;
+        padding: 12px;
+        border: 0;
+        border-radius: 10px;
+        background: #2563eb;
+        color: #fff;
+        cursor: pointer;
+      }
+      .muted {
+        color: #64748b;
+        font-size: 12px;
+      }
+      .ok {
+        color: #16a34a;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h2>🛒 طلب توصيل</h2>
+      <div class="muted">لازم تسجل دخول بجوجل قبل الإرسال.</div>
+
+     <form id="orderForm">
+  <div class="row">
+    <input
+      id="name"
+      name="name"
+      placeholder="الاسم"
+      required
+    />
+  </div>
+
+  <div class="row">
+    <input
+      id="phone"
+      name="phone"
+      placeholder="رقم الموبايل / واتساب"
+      required
+    />
+  </div>
+
+  <div class="row">
+    <input
+      id="address"
+      name="address"
+      placeholder="العنوان"
+      required
+    />
+  </div>
+
+  <div class="row">
+    <input
+      id="notes"
+      name="notes"
+      placeholder="ملاحظات إضافية (اختياري)"
+    />
+  </div>
+</form>
+
+        <div class="row">
+          <textarea
+            id="orderText"
+            rows="4"
+            placeholder="اكتب الطلب (مثال: كتاب كذا + العدد)"
+            required
+          ></textarea>
+        </div>
+
+        <button id="btnSend" type="submit">إرسال الطلب</button>
+        <div id="msg" class="muted" style="margin-top: 10px"></div>
+      </form>
+
+      <div style="margin-top: 10px">
+        <a href="my-orders.html">📦 صفحة طلباتي</a>
+      </div>
+    </div>
+
+    <script type="module" src="./order.js"></script>
+  </body>
+</html>
